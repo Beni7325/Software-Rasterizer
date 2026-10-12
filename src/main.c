@@ -56,7 +56,7 @@ int main(int argc, char **argv) {
     }
 
     SDL_Window *window = SDL_CreateWindow("rasterizer", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, width, height, 0);
-    SDL_Renderer *renderer = window ? SDL_CreateRenderer(window, -1, SDL_RENDERER_PRESENTVSYNC) : NULL;
+    SDL_Renderer *renderer = window ? SDL_CreateRenderer(window, -1, 0) : NULL;
     SDL_Texture *texture = renderer ? SDL_CreateTexture(renderer, SDL_PIXELFORMAT_RGBA8888, SDL_TEXTUREACCESS_STREAMING, width, height) : NULL;
     if (!texture) {
         fprintf(stderr, "setup failed: %s\n", SDL_GetError());
@@ -123,7 +123,7 @@ int main(int argc, char **argv) {
 
         camera_controller_update(&camera, dt, mouse_delta);
 
-        // Render time excludes the vsync wait
+        // Render time excludes the texture upload and present
         Uint64 render_start = SDL_GetPerformanceCounter();
         framebuffer_clear(&fb);
         draw_model(&fb, &model, &camera, &pool);
