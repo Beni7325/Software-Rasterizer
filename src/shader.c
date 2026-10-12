@@ -26,8 +26,11 @@ uint32_t fragment_shader(const Varyings *v, const Material *material) {
     bool has_texture = material->diffuse_texture.texels != NULL;
     vec3s albedo = has_texture ? texture_sample(&material->diffuse_texture, v->uv) : material->diffuse;
 
-    // Lambert diffuse
-    float intensity = fmaxf(glms_vec3_dot(normal, light_dir), 0.0f);
+    // Half-Lambert: maps n.l from [-1, 1] to [0, 1] and squares it, so faces turned away from the light keep a
+    // gradient instead of going black
+    float n_dot_l = glms_vec3_dot(normal, light_dir);
+    float wrapped = 0.5f * n_dot_l + 0.5f;
+    float intensity = wrapped * wrapped;
     vec3s color = glms_vec3_scale(albedo, intensity * 255.0f);
 
     return rgba(color);
