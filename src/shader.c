@@ -15,7 +15,8 @@ void varyings_interpolate(const Varyings *v0, const Varyings *v1, const Varyings
 
 void vertex_shader(const Vertex *in, const Uniforms *u, VertexShaderOutput *out) {
     out->clip = glms_mat4_mulv(u->mvp, glms_vec4(in->pos, 1.0f));
-    out->v.normal = in->normal;
+    // Not normalized here, the fragment shader normalizes after interpolating
+    out->v.normal = glms_mat3_mulv(u->normal_matrix, in->normal);
     out->v.uv = in->uv;
 }
 

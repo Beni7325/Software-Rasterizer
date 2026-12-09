@@ -19,6 +19,7 @@ typedef struct {
 
 typedef struct {
     mat4s mvp;
+    mat3s normal_matrix;  // Inverse transpose of the model matrix's 3x3, takes normals to world space
 } Uniforms;
 
 void vertex_shader(const Vertex *in, const Uniforms *u, VertexShaderOutput *out);

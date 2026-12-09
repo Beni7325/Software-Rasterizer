@@ -27,7 +27,15 @@ void draw_mesh(FrameBuffer *fb, const Mesh *mesh, const Uniforms *uniforms, Thre
 void draw_model(FrameBuffer *fb, const Model *model, const Camera *camera, ThreadPool *pool) {
 
     mat4s model_mat = model_matrix(model);
-    Uniforms uniforms = {.mvp = glms_mat4_mul(camera->view_projection, model_mat)};
+
+    // The inverse transpose keeps normals perpendicular to the surface under non-uniform scale
+    mat3s model_3x3 = glms_mat4_pick3(model_mat);
+    mat3s model_3x3_inv = glms_mat3_inv(model_3x3);
+
+    Uniforms uniforms = {
+        .mvp = glms_mat4_mul(camera->view_projection, model_mat),
+        .normal_matrix = glms_mat3_transpose(model_3x3_inv),
+    };
 
     draw_mesh(fb, model->mesh, &uniforms, pool);
 }
