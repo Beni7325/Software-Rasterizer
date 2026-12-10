@@ -1,6 +1,6 @@
 # Software Rasterizer
 
-A multithreaded software rasterizer written in C11. I wrote it while looking for a challenging project to practice both algorithms and data structures, encouraged by [AsperTheDog](https://github.com/AsperTheDog).
+A multithreaded software rasterizer written in C11. I chose this project specifically because i was looking for a challenging project to practice both algorithms and data structures on, and because [AsperTheDog](https://github.com/AsperTheDog) kept recommending me to build one.
 
 <p align="center">
   <img src="docs/images/sponza.png" alt="The Sponza atrium drawn by the rasterizer" width="720">
