@@ -33,57 +33,9 @@ A multithreaded software rasterizer written in C11. I wrote it while looking for
 
 ## How it works
 
-```mermaid
-%%{init: {"flowchart": {"rankSpacing": 20, "nodeSpacing": 20}}}%%
-flowchart LR
-    A[Loaded mesh<br>vertices + indices] --> V
-
-    subgraph VS ["<span style='font-size:22px'><b>Vertex stage</b></span>"]
-    subgraph V [" "]
-        direction TB
-        VD[vertex shader,<br>clip to screen] ~~~ V0(Thread 0) ~~~ V1(Thread 1) ~~~ VN(Thread N)
-    end
-    end
-
-    V --> B1[[Barrier]]
-    B1 --> T
-
-    subgraph TS ["<span style='font-size:22px'><b>Triangle stage</b></span>"]
-    subgraph T [" "]
-        direction TB
-        TD[cull, clip,<br>bin into tiles] ~~~ T0(Thread 0) ~~~ T1(Thread 1) ~~~ TN(Thread N)
-    end
-    end
-
-    T --> B2[[Barrier]]
-    B2 --> R
-
-    subgraph RS ["<span style='font-size:22px'><b>Raster stage</b></span>"]
-    subgraph R [" "]
-        direction TB
-        RD[edge test, depth test,<br>fragment shader] ~~~ R0(Thread 0) ~~~ R1(Thread 1) ~~~ RN(Thread N)
-    end
-    end
-
-    R --> B3[[Barrier]]
-    B3 --> F[Framebuffer]
-
-    classDef vertex fill:#257de0,stroke:#257de0,color:#fff
-    classDef triangle fill:#f47230,stroke:#f47230,color:#fff
-    classDef raster fill:#00b894,stroke:#00b894,color:#fff
-    classDef data fill:none,stroke:#8a8a8a
-    classDef barrier fill:#555,stroke:#555,color:#fff
-    classDef note fill:none,stroke:none
-    class V0,V1,VN vertex
-    class T0,T1,TN triangle
-    class R0,R1,RN raster
-    class A,F data
-    class B1,B2,B3 barrier
-    class VD,TD,RD note
-    style VS fill:none,stroke:none
-    style TS fill:none,stroke:none
-    style RS fill:none,stroke:none
-```
+<p align="center">
+  <img src="docs/images/pipeline.svg" alt="Pipeline: vertex, triangle and raster stages, each run by every thread and separated by barriers">
+</p>
 
 
 The stage colours match the charts in [Performance](#performance).
