@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="470" viewBox="0 0 800 470" role="img" aria-label="Line chart of total render speedup from 1 to 16 threads for Sponza and Hairball against ideal linear scaling">
+<title>Line chart of total render speedup from 1 to 16 threads for Sponza and Hairball against ideal linear scaling</title>
+
+<style>
+  svg { --surface:#ffffff; --ink:#191919; --ink2:#666666; --grid:#e7e7e7; --axis:#c2c2c2;
+        --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; --ref:#8a8a8a; }
+  @media (prefers-color-scheme: dark) {
+    svg { --surface:#191919; --ink:#efefef; --ink2:#9c9c9c; --grid:#303030; --axis:#474747;
+          --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --ref:#7a7a7a; }
+  }
+  text { font-family: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--ink2); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .title { fill: var(--ink); font-size: 17px; font-weight: 600; }
+  .sub { font-size: 12.5px; }
+  .label { fill: var(--ink); font-size: 12px; }
+  .axis-title { font-size: 12.5px; }
+  .grid { stroke: var(--grid); stroke-width: 1; }
+  .axis { stroke: var(--axis); stroke-width: 1; }
+  .leader { stroke: var(--axis); stroke-width: 1; fill: none; }
+</style>
+
+<rect width="800" height="470" fill="var(--surface)"/>
+<text class="title" x="400.0" y="32" text-anchor="middle">Speedup vs. thread count</text>
+<text class="sub" x="400.0" y="53" text-anchor="middle">1280×720 · Ryzen 7 9800X3D (8 cores, 16 threads) · median of 200 frames</text>
+<rect x="354.0" y="104" width="276.0" height="308" fill="var(--grid)" opacity="0.45"/>
+<line x1="354.0" y1="104" x2="354.0" y2="412" class="axis"/>
+<text x="362.0" y="98">SMT: 2 threads per core</text>
+<text x="346.0" y="98" text-anchor="end">1 thread per core</text>
+<line class="grid" x1="78" y1="412.0" x2="630" y2="412.0"/>
+<text x="68" y="416.0" text-anchor="end">0×</text>
+<line class="grid" x1="78" y1="350.4" x2="630" y2="350.4"/>
+<text x="68" y="354.4" text-anchor="end">2×</text>
+<line class="grid" x1="78" y1="288.8" x2="630" y2="288.8"/>
+<text x="68" y="292.8" text-anchor="end">4×</text>
+<line class="grid" x1="78" y1="227.2" x2="630" y2="227.2"/>
+<text x="68" y="231.2" text-anchor="end">6×</text>
+<line class="grid" x1="78" y1="165.6" x2="630" y2="165.6"/>
+<text x="68" y="169.6" text-anchor="end">8×</text>
+<line class="grid" x1="78" y1="104.0" x2="630" y2="104.0"/>
+<text x="68" y="108.0" text-anchor="end">10×</text>
+<line class="axis" x1="78" y1="412" x2="630" y2="412"/>
+<text x="102.0" y="432" text-anchor="middle">1</text>
+<text x="135.6" y="432" text-anchor="middle">2</text>
+<text x="169.2" y="432" text-anchor="middle">3</text>
+<text x="202.8" y="432" text-anchor="middle">4</text>
+<text x="236.4" y="432" text-anchor="middle">5</text>
+<text x="270.0" y="432" text-anchor="middle">6</text>
+<text x="303.6" y="432" text-anchor="middle">7</text>
+<text x="337.2" y="432" text-anchor="middle">8</text>
+<text x="370.8" y="432" text-anchor="middle">9</text>
+<text x="404.4" y="432" text-anchor="middle">10</text>
+<text x="438.0" y="432" text-anchor="middle">11</text>
+<text x="471.6" y="432" text-anchor="middle">12</text>
+<text x="505.2" y="432" text-anchor="middle">13</text>
+<text x="538.8" y="432" text-anchor="middle">14</text>
+<text x="572.4" y="432" text-anchor="middle">15</text>
+<text x="606.0" y="432" text-anchor="middle">16</text>
+<text class="axis-title" x="354.0" y="458" text-anchor="middle">Threads</text>
+<text class="axis-title" transform="translate(22 258.0) rotate(-90)" text-anchor="middle">Speedup vs. 1 thread</text>
+<polyline points="102.0,381.2 135.6,350.4 169.2,319.6 202.8,288.8 236.4,258.0 270.0,227.2 303.6,196.4 337.2,165.6" fill="none" stroke="var(--ref)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5"/>
+<text class="label" x="331.2" y="157.6" text-anchor="end">Ideal</text>
+<polyline points="102.0,381.2 135.6,350.9 169.2,320.2 202.8,295.1 236.4,263.5 270.0,236.9 303.6,212.6 337.2,196.0 370.8,198.2 404.4,171.2 438.0,165.3 471.6,163.4 505.2,155.6 538.8,151.1 572.4,148.0 606.0,139.8" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="102.0" cy="381.2" r="3.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Sponza, 1 threads: 1.00×</title></circle>
+<circle cx="135.6" cy="350.9" r="3.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Sponza, 2 threads: 1.98×</title></circle>
+<circle cx="169.2" cy="320.2" r="3.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Sponza, 3 threads: 2.98×</title></circle>
+<circle cx="202.8" cy="295.1" r="3.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Sponza, 4 threads: 3.80×</title></circle>
+<circle cx="236.4" cy="263.5" r="3.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Sponza, 5 threads: 4.82×</title></circle>
+<circle cx="270.0" cy="236.9" r="3.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Sponza, 6 threads: 5.68×</title></circle>
+<circle cx="303.6" cy="212.6" r="3.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Sponza, 7 threads: 6.48×</title></circle>
+<circle cx="337.2" cy="196.0" r="3.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Sponza, 8 threads: 7.01×</title></circle>
+<circle cx="370.8" cy="198.2" r="3.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Sponza, 9 threads: 6.94×</title></circle>
+<circle cx="404.4" cy="171.2" r="3.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Sponza, 10 threads: 7.82×</title></circle>
+<circle cx="438.0" cy="165.3" r="3.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Sponza, 11 threads: 8.01×</title></circle>
+<circle cx="471.6" cy="163.4" r="3.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Sponza, 12 threads: 8.07×</title></circle>
+<circle cx="505.2" cy="155.6" r="3.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Sponza, 13 threads: 8.32×</title></circle>
+<circle cx="538.8" cy="151.1" r="3.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Sponza, 14 threads: 8.47×</title></circle>
+<circle cx="572.4" cy="148.0" r="3.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Sponza, 15 threads: 8.57×</title></circle>
+<circle cx="606.0" cy="139.8" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Sponza, 16 threads: 8.84×</title></circle>
+<polyline points="102.0,381.2 135.6,355.6 169.2,332.9 202.8,310.6 236.4,291.0 270.0,272.3 303.6,254.6 337.2,245.7 370.8,244.7 404.4,234.0 438.0,222.5 471.6,218.3 505.2,213.2 538.8,208.1 572.4,203.1 606.0,193.2" fill="none" stroke="var(--s2)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="102.0" cy="381.2" r="3.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>Hairball, 1 threads: 1.00×</title></circle>
+<circle cx="135.6" cy="355.6" r="3.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>Hairball, 2 threads: 1.83×</title></circle>
+<circle cx="169.2" cy="332.9" r="3.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>Hairball, 3 threads: 2.57×</title></circle>
+<circle cx="202.8" cy="310.6" r="3.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>Hairball, 4 threads: 3.29×</title></circle>
+<circle cx="236.4" cy="291.0" r="3.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>Hairball, 5 threads: 3.93×</title></circle>
+<circle cx="270.0" cy="272.3" r="3.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>Hairball, 6 threads: 4.53×</title></circle>
+<circle cx="303.6" cy="254.6" r="3.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>Hairball, 7 threads: 5.11×</title></circle>
+<circle cx="337.2" cy="245.7" r="3.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>Hairball, 8 threads: 5.40×</title></circle>
+<circle cx="370.8" cy="244.7" r="3.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>Hairball, 9 threads: 5.43×</title></circle>
+<circle cx="404.4" cy="234.0" r="3.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>Hairball, 10 threads: 5.78×</title></circle>
+<circle cx="438.0" cy="222.5" r="3.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>Hairball, 11 threads: 6.15×</title></circle>
+<circle cx="471.6" cy="218.3" r="3.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>Hairball, 12 threads: 6.29×</title></circle>
+<circle cx="505.2" cy="213.2" r="3.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>Hairball, 13 threads: 6.46×</title></circle>
+<circle cx="538.8" cy="208.1" r="3.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>Hairball, 14 threads: 6.62×</title></circle>
+<circle cx="572.4" cy="203.1" r="3.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>Hairball, 15 threads: 6.78×</title></circle>
+<circle cx="606.0" cy="193.2" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>Hairball, 16 threads: 7.10×</title></circle>
+<text class="label" x="640" y="143.8">Sponza  8.84×</text>
+<text class="label" x="640" y="197.2">Hairball  7.10×</text>
+<line x1="274.4" y1="77" x2="294.4" y2="77" stroke="var(--ref)" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 4"/>
+<text class="label" x="300.4" y="81">Ideal</text>
+<line x1="356.4" y1="77" x2="376.4" y2="77" stroke="var(--s1)" stroke-width="2" stroke-linecap="round"/>
+<text class="label" x="382.4" y="81">Sponza</text>
+<line x1="445.2" y1="77" x2="465.2" y2="77" stroke="var(--s2)" stroke-width="2" stroke-linecap="round"/>
+<text class="label" x="471.2" y="81">Hairball</text>
+</svg>

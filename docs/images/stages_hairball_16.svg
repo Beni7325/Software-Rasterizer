@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="470" viewBox="0 0 800 470" role="img" aria-label="Stacked bars of hairball render time per stage for 1 to 16 threads">
+<title>Stacked bars of hairball render time per stage for 1 to 16 threads</title>
+
+<style>
+  svg { --surface:#ffffff; --ink:#191919; --ink2:#666666; --grid:#e7e7e7; --axis:#c2c2c2;
+        --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; --ref:#8a8a8a; }
+  @media (prefers-color-scheme: dark) {
+    svg { --surface:#191919; --ink:#efefef; --ink2:#9c9c9c; --grid:#303030; --axis:#474747;
+          --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --ref:#7a7a7a; }
+  }
+  text { font-family: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--ink2); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .title { fill: var(--ink); font-size: 17px; font-weight: 600; }
+  .sub { font-size: 12.5px; }
+  .label { fill: var(--ink); font-size: 12px; }
+  .axis-title { font-size: 12.5px; }
+  .grid { stroke: var(--grid); stroke-width: 1; }
+  .axis { stroke: var(--axis); stroke-width: 1; }
+  .leader { stroke: var(--axis); stroke-width: 1; fill: none; }
+</style>
+
+<rect width="800" height="470" fill="var(--surface)"/>
+<text class="title" x="400.0" y="32" text-anchor="middle">Hairball: render time per stage</text>
+<text class="sub" x="400.0" y="53" text-anchor="middle">1280×720 · Ryzen 7 9800X3D (8 cores, 16 threads) · median of 200 frames</text>
+<rect x="423.0" y="104" width="345.0" height="308" fill="var(--grid)" opacity="0.45"/>
+<line x1="423.0" y1="104" x2="423.0" y2="412" class="axis"/>
+<text x="431.0" y="98">SMT: 2 threads per core</text>
+<text x="415.0" y="98" text-anchor="end">1 thread per core</text>
+<line class="grid" x1="78" y1="412.0" x2="768" y2="412.0"/>
+<text x="68" y="416.0" text-anchor="end">0</text>
+<line class="grid" x1="78" y1="352.8" x2="768" y2="352.8"/>
+<text x="68" y="356.8" text-anchor="end">50</text>
+<line class="grid" x1="78" y1="293.5" x2="768" y2="293.5"/>
+<text x="68" y="297.5" text-anchor="end">100</text>
+<line class="grid" x1="78" y1="234.3" x2="768" y2="234.3"/>
+<text x="68" y="238.3" text-anchor="end">150</text>
+<line class="grid" x1="78" y1="175.1" x2="768" y2="175.1"/>
+<text x="68" y="179.1" text-anchor="end">200</text>
+<line class="grid" x1="78" y1="115.8" x2="768" y2="115.8"/>
+<text x="68" y="119.8" text-anchor="end">250</text>
+<line class="axis" x1="78" y1="412" x2="768" y2="412"/>
+<text x="102.0" y="432" text-anchor="middle">1</text>
+<text x="144.8" y="432" text-anchor="middle">2</text>
+<text x="187.6" y="432" text-anchor="middle">3</text>
+<text x="230.4" y="432" text-anchor="middle">4</text>
+<text x="273.2" y="432" text-anchor="middle">5</text>
+<text x="316.0" y="432" text-anchor="middle">6</text>
+<text x="358.8" y="432" text-anchor="middle">7</text>
+<text x="401.6" y="432" text-anchor="middle">8</text>
+<text x="444.4" y="432" text-anchor="middle">9</text>
+<text x="487.2" y="432" text-anchor="middle">10</text>
+<text x="530.0" y="432" text-anchor="middle">11</text>
+<text x="572.8" y="432" text-anchor="middle">12</text>
+<text x="615.6" y="432" text-anchor="middle">13</text>
+<text x="658.4" y="432" text-anchor="middle">14</text>
+<text x="701.2" y="432" text-anchor="middle">15</text>
+<text x="744.0" y="432" text-anchor="middle">16</text>
+<text class="axis-title" x="423.0" y="458" text-anchor="middle">Threads</text>
+<text class="axis-title" transform="translate(22 258.0) rotate(-90)" text-anchor="middle">Render time per frame (ms)</text>
+<rect x="92.0" y="402.3" width="20" height="9.7" fill="var(--s4)"><title>Other (clear, alloc, free), 1 threads: 9.90 ms (3.9%)</title></rect>
+<rect x="92.0" y="367.1" width="20" height="33.2" fill="var(--s1)"><title>Vertex, 1 threads: 29.67 ms (11.8%)</title></rect>
+<rect x="92.0" y="328.0" width="20" height="37.1" fill="var(--s2)"><title>Triangle, 1 threads: 33.01 ms (13.1%)</title></rect>
+<path d="M92.0,326.0 V117.3 Q92.0,113.3 96.0,113.3 H108.0 Q112.0,113.3 112.0,117.3 V326.0 Z" fill="var(--s3)"><title>Raster, 1 threads: 179.60 ms (71.2%)</title></path>
+<text class="label" x="102.0" y="105.3" text-anchor="middle" style="font-size:11px">252.5</text>
+<rect x="134.8" y="401.7" width="20" height="10.3" fill="var(--s4)"><title>Other (clear, alloc, free), 2 threads: 10.37 ms (7.5%)</title></rect>
+<rect x="134.8" y="383.0" width="20" height="16.7" fill="var(--s1)"><title>Vertex, 2 threads: 15.80 ms (11.5%)</title></rect>
+<rect x="134.8" y="360.3" width="20" height="20.6" fill="var(--s2)"><title>Triangle, 2 threads: 19.12 ms (13.9%)</title></rect>
+<path d="M134.8,358.3 V252.8 Q134.8,248.8 138.8,248.8 H150.8 Q154.8,248.8 154.8,252.8 V358.3 Z" fill="var(--s3)"><title>Raster, 2 threads: 92.45 ms (67.1%)</title></path>
+<text class="label" x="144.8" y="240.8" text-anchor="middle" style="font-size:11px">137.9</text>
+<rect x="177.6" y="401.6" width="20" height="10.4" fill="var(--s4)"><title>Other (clear, alloc, free), 3 threads: 10.44 ms (10.6%)</title></rect>
+<rect x="177.6" y="388.5" width="20" height="11.1" fill="var(--s1)"><title>Vertex, 3 threads: 11.04 ms (11.2%)</title></rect>
+<rect x="177.6" y="372.6" width="20" height="14.0" fill="var(--s2)"><title>Triangle, 3 threads: 13.48 ms (13.7%)</title></rect>
+<path d="M177.6,370.6 V299.6 Q177.6,295.6 181.6,295.6 H193.6 Q197.6,295.6 197.6,299.6 V370.6 Z" fill="var(--s3)"><title>Raster, 3 threads: 63.30 ms (64.4%)</title></path>
+<text class="label" x="187.6" y="287.6" text-anchor="middle" style="font-size:11px">98.3</text>
+<rect x="220.4" y="401.9" width="20" height="10.1" fill="var(--s4)"><title>Other (clear, alloc, free), 4 threads: 10.23 ms (13.3%)</title></rect>
+<rect x="220.4" y="391.8" width="20" height="8.1" fill="var(--s1)"><title>Vertex, 4 threads: 8.53 ms (11.1%)</title></rect>
+<rect x="220.4" y="379.3" width="20" height="10.4" fill="var(--s2)"><title>Triangle, 4 threads: 10.49 ms (13.7%)</title></rect>
+<path d="M220.4,377.3 V325.1 Q220.4,321.1 224.4,321.1 H236.4 Q240.4,321.1 240.4,325.1 V377.3 Z" fill="var(--s3)"><title>Raster, 4 threads: 47.43 ms (61.8%)</title></path>
+<text class="label" x="230.4" y="313.1" text-anchor="middle" style="font-size:11px">76.7</text>
+<rect x="263.2" y="401.7" width="20" height="10.3" fill="var(--s4)"><title>Other (clear, alloc, free), 5 threads: 10.40 ms (16.2%)</title></rect>
+<rect x="263.2" y="393.2" width="20" height="6.5" fill="var(--s1)"><title>Vertex, 5 threads: 7.17 ms (11.2%)</title></rect>
+<rect x="263.2" y="383.2" width="20" height="8.0" fill="var(--s2)"><title>Triangle, 5 threads: 8.41 ms (13.1%)</title></rect>
+<path d="M263.2,381.2 V340.0 Q263.2,336.0 267.2,336.0 H279.2 Q283.2,336.0 283.2,340.0 V381.2 Z" fill="var(--s3)"><title>Raster, 5 threads: 38.15 ms (59.5%)</title></path>
+<text class="label" x="273.2" y="328.0" text-anchor="middle" style="font-size:11px">64.3</text>
+<rect x="306.0" y="402.0" width="20" height="10.0" fill="var(--s4)"><title>Other (clear, alloc, free), 6 threads: 10.16 ms (18.3%)</title></rect>
+<rect x="306.0" y="394.5" width="20" height="5.5" fill="var(--s1)"><title>Vertex, 6 threads: 6.32 ms (11.4%)</title></rect>
+<rect x="306.0" y="386.0" width="20" height="6.5" fill="var(--s2)"><title>Triangle, 6 threads: 7.17 ms (12.9%)</title></rect>
+<path d="M306.0,384.0 V350.2 Q306.0,346.2 310.0,346.2 H322.0 Q326.0,346.2 326.0,350.2 V384.0 Z" fill="var(--s3)"><title>Raster, 6 threads: 31.90 ms (57.4%)</title></path>
+<text class="label" x="316.0" y="338.2" text-anchor="middle" style="font-size:11px">55.7</text>
+<rect x="348.8" y="402.1" width="20" height="9.9" fill="var(--s4)"><title>Other (clear, alloc, free), 7 threads: 10.02 ms (20.3%)</title></rect>
+<rect x="348.8" y="395.4" width="20" height="4.8" fill="var(--s1)"><title>Vertex, 7 threads: 5.71 ms (11.6%)</title></rect>
+<rect x="348.8" y="388.1" width="20" height="5.2" fill="var(--s2)"><title>Triangle, 7 threads: 6.12 ms (12.4%)</title></rect>
+<path d="M348.8,386.1 V357.6 Q348.8,353.6 352.8,353.6 H364.8 Q368.8,353.6 368.8,357.6 V386.1 Z" fill="var(--s3)"><title>Raster, 7 threads: 27.46 ms (55.7%)</title></path>
+<text class="label" x="358.8" y="345.6" text-anchor="middle" style="font-size:11px">49.4</text>
+<rect x="391.6" y="401.5" width="20" height="10.5" fill="var(--s4)"><title>Other (clear, alloc, free), 8 threads: 10.54 ms (22.6%)</title></rect>
+<rect x="391.6" y="395.1" width="20" height="4.4" fill="var(--s1)"><title>Vertex, 8 threads: 5.42 ms (11.6%)</title></rect>
+<rect x="391.6" y="388.1" width="20" height="5.0" fill="var(--s2)"><title>Triangle, 8 threads: 5.93 ms (12.7%)</title></rect>
+<path d="M391.6,386.1 V360.7 Q391.6,356.7 395.6,356.7 H407.6 Q411.6,356.7 411.6,360.7 V386.1 Z" fill="var(--s3)"><title>Raster, 8 threads: 24.77 ms (53.1%)</title></path>
+<text class="label" x="401.6" y="348.7" text-anchor="middle" style="font-size:11px">46.8</text>
+<rect x="434.4" y="400.8" width="20" height="11.2" fill="var(--s4)"><title>Other (clear, alloc, free), 9 threads: 11.16 ms (24.0%)</title></rect>
+<rect x="434.4" y="394.5" width="20" height="4.3" fill="var(--s1)"><title>Vertex, 9 threads: 5.29 ms (11.4%)</title></rect>
+<rect x="434.4" y="387.4" width="20" height="5.1" fill="var(--s2)"><title>Triangle, 9 threads: 5.99 ms (12.9%)</title></rect>
+<path d="M434.4,385.4 V361.0 Q434.4,357.0 438.4,357.0 H450.4 Q454.4,357.0 454.4,361.0 V385.4 Z" fill="var(--s3)"><title>Raster, 9 threads: 23.97 ms (51.6%)</title></path>
+<text class="label" x="444.4" y="349.0" text-anchor="middle" style="font-size:11px">46.5</text>
+<rect x="477.2" y="400.0" width="20" height="12.0" fill="var(--s4)"><title>Other (clear, alloc, free), 10 threads: 11.79 ms (26.9%)</title></rect>
+<rect x="477.2" y="393.9" width="20" height="4.2" fill="var(--s1)"><title>Vertex, 10 threads: 5.22 ms (11.9%)</title></rect>
+<rect x="477.2" y="387.5" width="20" height="4.4" fill="var(--s2)"><title>Triangle, 10 threads: 5.41 ms (12.3%)</title></rect>
+<path d="M477.2,385.5 V364.0 Q477.2,360.0 481.2,360.0 H493.2 Q497.2,360.0 497.2,364.0 V385.5 Z" fill="var(--s3)"><title>Raster, 10 threads: 21.48 ms (48.9%)</title></path>
+<text class="label" x="487.2" y="352.0" text-anchor="middle" style="font-size:11px">43.7</text>
+<rect x="520.0" y="400.5" width="20" height="11.5" fill="var(--s4)"><title>Other (clear, alloc, free), 11 threads: 11.37 ms (27.7%)</title></rect>
+<rect x="520.0" y="394.5" width="20" height="4.0" fill="var(--s1)"><title>Vertex, 11 threads: 5.06 ms (12.3%)</title></rect>
+<rect x="520.0" y="388.4" width="20" height="4.1" fill="var(--s2)"><title>Triangle, 11 threads: 5.17 ms (12.6%)</title></rect>
+<path d="M520.0,386.4 V367.4 Q520.0,363.4 524.0,363.4 H536.0 Q540.0,363.4 540.0,367.4 V386.4 Z" fill="var(--s3)"><title>Raster, 11 threads: 19.43 ms (47.3%)</title></path>
+<text class="label" x="530.0" y="355.4" text-anchor="middle" style="font-size:11px">41.0</text>
+<rect x="562.8" y="400.3" width="20" height="11.7" fill="var(--s4)"><title>Other (clear, alloc, free), 12 threads: 11.55 ms (28.8%)</title></rect>
+<rect x="562.8" y="394.3" width="20" height="4.1" fill="var(--s1)"><title>Vertex, 12 threads: 5.11 ms (12.7%)</title></rect>
+<rect x="562.8" y="388.4" width="20" height="3.9" fill="var(--s2)"><title>Triangle, 12 threads: 4.98 ms (12.4%)</title></rect>
+<path d="M562.8,386.4 V368.5 Q562.8,364.5 566.8,364.5 H578.8 Q582.8,364.5 582.8,368.5 V386.4 Z" fill="var(--s3)"><title>Raster, 12 threads: 18.47 ms (46.1%)</title></path>
+<text class="label" x="572.8" y="356.5" text-anchor="middle" style="font-size:11px">40.2</text>
+<rect x="605.6" y="400.0" width="20" height="12.0" fill="var(--s4)"><title>Other (clear, alloc, free), 13 threads: 11.80 ms (30.2%)</title></rect>
+<rect x="605.6" y="394.1" width="20" height="4.0" fill="var(--s1)"><title>Vertex, 13 threads: 5.02 ms (12.9%)</title></rect>
+<rect x="605.6" y="388.4" width="20" height="3.7" fill="var(--s2)"><title>Triangle, 13 threads: 4.81 ms (12.3%)</title></rect>
+<path d="M605.6,386.4 V369.7 Q605.6,365.7 609.6,365.7 H621.6 Q625.6,365.7 625.6,369.7 V386.4 Z" fill="var(--s3)"><title>Raster, 13 threads: 17.44 ms (44.6%)</title></path>
+<text class="label" x="615.6" y="357.7" text-anchor="middle" style="font-size:11px">39.1</text>
+<rect x="648.4" y="400.0" width="20" height="12.0" fill="var(--s4)"><title>Other (clear, alloc, free), 14 threads: 11.81 ms (30.9%)</title></rect>
+<rect x="648.4" y="394.0" width="20" height="4.0" fill="var(--s1)"><title>Vertex, 14 threads: 5.09 ms (13.3%)</title></rect>
+<rect x="648.4" y="388.5" width="20" height="3.5" fill="var(--s2)"><title>Triangle, 14 threads: 4.65 ms (12.2%)</title></rect>
+<path d="M648.4,386.5 V370.7 Q648.4,366.7 652.4,366.7 H664.4 Q668.4,366.7 668.4,370.7 V386.5 Z" fill="var(--s3)"><title>Raster, 14 threads: 16.66 ms (43.6%)</title></path>
+<text class="label" x="658.4" y="358.7" text-anchor="middle" style="font-size:11px">38.1</text>
+<rect x="691.2" y="400.1" width="20" height="11.9" fill="var(--s4)"><title>Other (clear, alloc, free), 15 threads: 11.70 ms (31.4%)</title></rect>
+<rect x="691.2" y="394.1" width="20" height="4.1" fill="var(--s1)"><title>Vertex, 15 threads: 5.12 ms (13.8%)</title></rect>
+<rect x="691.2" y="388.8" width="20" height="3.3" fill="var(--s2)"><title>Triangle, 15 threads: 4.48 ms (12.0%)</title></rect>
+<path d="M691.2,386.8 V371.9 Q691.2,367.9 695.2,367.9 H707.2 Q711.2,367.9 711.2,371.9 V386.8 Z" fill="var(--s3)"><title>Raster, 15 threads: 15.94 ms (42.8%)</title></path>
+<text class="label" x="701.2" y="359.9" text-anchor="middle" style="font-size:11px">37.2</text>
+<rect x="734.0" y="400.9" width="20" height="11.1" fill="var(--s4)"><title>Other (clear, alloc, free), 16 threads: 11.04 ms (31.1%)</title></rect>
+<rect x="734.0" y="395.1" width="20" height="3.8" fill="var(--s1)"><title>Vertex, 16 threads: 4.93 ms (13.9%)</title></rect>
+<rect x="734.0" y="390.0" width="20" height="3.1" fill="var(--s2)"><title>Triangle, 16 threads: 4.33 ms (12.2%)</title></rect>
+<path d="M734.0,388.0 V373.9 Q734.0,369.9 738.0,369.9 H750.0 Q754.0,369.9 754.0,373.9 V388.0 Z" fill="var(--s3)"><title>Raster, 16 threads: 15.21 ms (42.8%)</title></path>
+<text class="label" x="744.0" y="361.9" text-anchor="middle" style="font-size:11px">35.5</text>
+<rect x="174.6" y="71" width="12" height="12" rx="3" fill="var(--s3)"/>
+<text class="label" x="192.6" y="81">Raster</text>
+<rect x="255.4" y="71" width="12" height="12" rx="3" fill="var(--s2)"/>
+<text class="label" x="273.4" y="81">Triangle</text>
+<rect x="349.8" y="71" width="12" height="12" rx="3" fill="var(--s1)"/>
+<text class="label" x="367.8" y="81">Vertex</text>
+<rect x="430.6" y="71" width="12" height="12" rx="3" fill="var(--s4)"/>
+<text class="label" x="448.6" y="81">Other (clear, alloc, free)</text>
+</svg>
