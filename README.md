@@ -1,6 +1,6 @@
 # Software Rasterizer
 
-A multithreaded software rasterizer written in C11. I chose this project specifically because i was looking for a challenging project to practice both algorithms and data structures on, and because [AsperTheDog](https://github.com/AsperTheDog) kept recommending me to build one.
+A multithreaded software rasterizer written in C11 that renders textured OBJ models. I built it to learn how the rasterization pipeline in a GPU works by writing each stage myself on the CPU, after [AsperTheDog](https://github.com/AsperTheDog) kept telling me to build one.
 
 <p align="center">
   <img src="docs/images/sponza.png" alt="The Sponza atrium drawn by the rasterizer" width="720">
