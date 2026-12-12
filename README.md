@@ -30,7 +30,7 @@ A multithreaded software rasterizer written in C11. I chose this project specifi
 - Linux only: the thread pool uses pthread barriers, which macOS does not have
 - The vertex, clip and tile buffers are allocated and freed every frame
 
-## How it works
+## Design
 
 <p align="center">
   <img src="docs/images/pipeline.svg" alt="Pipeline: vertex, triangle and raster stages, each run by every thread and separated by barriers">
@@ -41,12 +41,12 @@ The stage colours match the charts in [Performance](#performance).
 
 The model is loaded once when the program starts. After that, every frame the main thread clears the framebuffer and builds the MVP and normal matrices, then the mesh goes through three stages. Each stage runs on all threads, the main thread included, and a barrier makes sure a stage only starts once every thread has finished the previous one:
 
-- **Vertex stage:** Every thread takes vertices in chunks through an atomic counter. Then, each vertex runs through the vertex shader and is projected from clip space to screen space.
-- **Triangle stage:** Triangles are also split into chunks that each thread processes. Back faces and degenerate triangles are removed by the sign of their screen space area, and a triangle with all three vertices outside the same frustum plane is culled. Anything crossing a plane is clipped in clip space with the Sutherland–Hodgman algorithm. Near and far use the real planes, while left, right, top and bottom use a guard band 8 times wider (8w): the raster stage already clamps to the screen, so only geometry far enough off screen to break float precision needs cutting. The new clipped vertices and triangles go to the thread's own clip buffers, so the original mesh itself is never overwritten.
+- **Vertex stage:** Every thread claims chunks of vertices by incrementing a shared atomic counter, which hands it the start of the next chunk no other thread has taken. Then, each vertex runs through the vertex shader and is projected from clip space to screen space.
+- **Triangle stage:** Triangles are also split into chunks that each thread processes. Back faces and degenerate triangles are removed by the sign of their screen space area, and a triangle with all three vertices outside the same frustum plane is culled. Anything crossing a plane is clipped in clip space with the Sutherland–Hodgman algorithm. Near and far use the real planes, while left, right, top and bottom use a guard band 8 times wider than the screen. The raster stage already clamps to the screen, so only geometry far enough off screen to break float precision needs cutting. The new clipped vertices and triangles go to the thread's own clip buffers, so the original mesh itself is never overwritten.
   - **Tile binning:** Each triangle that survives is binned right away by the thread that processed it, as part of this stage. Every thread keeps one bin per 16×16 tile and only appends to its own bins, to avoid using mutexes. Triangles are binned by their screen space bounding box. A bin is a linked list of 64 byte chunks, the size of a cache line, holding 13 triangle IDs each. IDs past the mesh's triangle count index into the clip buffers of the thread that binned them.
-- **Raster stage:** Each thread takes the next tile from an atomic counter, one tile at a time, and rasterizes all of the triangles that fell in its bin from every thread's set. With one owner per tile, colour and depth writes to the framebuffer need no synchronization. For each triangle the bounding box is clamped to the tile, and the edge functions are set up once and stepped per pixel. The depth test runs before the fragment shader, so hidden pixels are never shaded, and the varyings of visible ones are interpolated perspective correctly.
+- **Raster stage:** Threads claim tiles one at a time through an atomic counter and rasterize every triangle that any thread binned to that tile. With one owner per tile, colour and depth writes to the framebuffer need no synchronization. For each triangle the bounding box is clamped to the tile, and the edge functions are set up once and stepped per pixel. The depth test runs before the fragment shader, so hidden pixels are never shaded, and the varyings of visible ones are interpolated perspective correctly.
 
-Finally, the colour buffer is uploaded to an SDL texture and presented. The render times in [Performance](#performance) include the clear but not this upload.
+Finally, the colour buffer is uploaded to an SDL texture and presented. The render times in [Performance](#performance) include the frmabuffer clear but not this upload.
 
 ## Performance
 
