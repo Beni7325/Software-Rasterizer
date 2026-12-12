@@ -46,7 +46,7 @@ The model is loaded once when the program starts. After that, every frame the ma
   - **Tile binning:** Each triangle that survives is binned right away by the thread that processed it, as part of this stage. Every thread keeps one bin per 16×16 tile and only appends to its own bins, to avoid using mutexes. Triangles are binned by their screen space bounding box. A bin is a linked list of 64 byte chunks, the size of a cache line, holding 13 triangle IDs each. IDs past the mesh's triangle count index into the clip buffers of the thread that binned them.
 - **Raster stage:** Threads claim tiles one at a time through an atomic counter and rasterize every triangle that any thread binned to that tile. With one owner per tile, colour and depth writes to the framebuffer need no synchronization. For each triangle the bounding box is clamped to the tile, and the edge functions are set up once and stepped per pixel. The depth test runs before the fragment shader, so hidden pixels are never shaded, and the varyings of visible ones are interpolated perspective correctly.
 
-Finally, the colour buffer is uploaded to an SDL texture and presented. The render times in [Performance](#performance) include the frmabuffer clear but not this upload.
+Finally, the colour buffer is uploaded to an SDL texture and presented. The render times in [Performance](#performance) include the framebuffer clear but not this upload.
 
 ## Performance
 
