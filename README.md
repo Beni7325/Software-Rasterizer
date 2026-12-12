@@ -13,14 +13,13 @@ A multithreaded software rasterizer written in C11. I chose this project specifi
 
 ## Features
 
-- **Shaders:** vertex and fragment shaders are programmable C functions
-- **Transforms:** indexed meshes, model/view/projection matrices, and a normal matrix for rotated or scaled models
-- **Culling:** back faces, and triangles that are fully outside any frustum plane
-- **Clipping:** against all six frustum planes, with a guard band on the left, right, top and bottom planes
-- **Rasterization:** edge functions set up once per triangle and stepped per pixel, bounding box tightened to pixel centres, depth buffer
-- **Interpolation:** perspective correct normals and UVs
-- **Lighting:** half Lambert diffuse from one directional light
-- **Materials:** a colour or a diffuse texture (nearest neighbour, repeat wrap)
+- **Multithreaded:** the vertex, triangle and raster stages all run on every core
+- **Programmable shaders:** vertex and fragment shaders are plain C functions you can edit
+- **Perspective correct textures and normals:** textures don't warp on surfaces seen at an angle
+- **Back face and frustum culling:** triangles facing away from the camera or fully outside the view are dropped before they reach the raster stage
+- **Clipping:** geometry that crosses the camera or goes far off screen is clipped, so it still draws correctly
+- **Depth buffer with early depth test:** hidden pixels are rejected before the fragment shader runs
+- **Lighting:** half Lambert diffuse from one directional light, with normals that stay correct on rotated or scaled models
 
 ## Limitations
 
